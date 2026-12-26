@@ -1,0 +1,17 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+:root{--night:255 255 255;--card:250 250 250;--line:228 228 231;--ink:9 9 11;--mute:82 82 91;--brand:99 102 241;--aqua:14 116 144;color-scheme:light}
+.dark{--night:9 9 11;--card:18 18 22;--line:39 39 42;--ink:250 250 250;--mute:161 161 170;--brand:99 102 241;--aqua:34 211 238;color-scheme:dark}
+body{@apply bg-night text-ink font-sans antialiased}
+input[type=checkbox]{accent-color:#6366F1}
+.glow{background:radial-gradient(closest-side,rgba(99,102,241,.15),transparent)}
+@layer components{
+.card{@apply bg-card rounded-xl border border-line p-4}
+.btn{@apply inline-flex items-center justify-center gap-2 rounded-full bg-brand text-white px-5 py-2.5 font-semibold transition-shadow disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink}
+.btn:hover:not(:disabled){box-shadow:0 0 24px rgba(99,102,241,.5)}
+.btn-ghost{@apply inline-flex items-center justify-center gap-2 rounded-full border border-line text-ink px-5 py-2.5 font-semibold hover:bg-ink/5 disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand}
+.input{@apply w-full rounded-xl border border-line bg-night text-ink placeholder:text-mute/70 px-3 py-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand}
+.input.err{border-color:#EF4444}
+.chip{@apply inline-flex items-center rounded-full border border-line text-mute px-3 py-1 text-sm}
+.tag{@apply inline-flex items-center rounded-full border border-aqua/20 bg-aqua/10 text-aqua px-3 py-1 text-sm}
+.label{@apply block text-sm font-semibold mb-1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
